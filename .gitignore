@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Large model and dataset artifacts
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+data/raw/
+data/cache/
+
+# Keep lightweight result summaries and figures; ignore bulky intermediate dumps
+artifacts/*.pt
+artifacts/*.npz

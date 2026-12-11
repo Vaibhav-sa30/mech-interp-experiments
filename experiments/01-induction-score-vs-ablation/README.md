@@ -1,10 +1,10 @@
-# 01 — Do induction scores predict causal importance?
+# Do induction scores predict causal importance?
 
 ## Research question
 
 Across GPT-2 Small attention heads, how well does an induction-style attention score predict the effect of ablating that head on next-token prediction for repeated-token sequences?
 
-This is a replication-inspired, exploratory experiment, not a claim of discovering induction heads or a novel circuit.
+Disclaimer: This is a replication-inspired, exploratory experiment, not a claim of discovering induction heads or a novel circuit.
 
 ## Hypothesis
 

@@ -27,19 +27,19 @@ def make_repeated_token_batch(
 ) -> torch.Tensor:
     """Create [A...][A...] sequences from ordinary token IDs.
 
-    Special tokens are excluded by sampling from [100, vocab_size). This is
+    GPT-2's end-of-text token (the final vocabulary ID) is excluded by sampling from [100, vocab_size - 1). This is
     synthetic diagnostic data, not natural-language evaluation data.
     """
     if block_length < 2:
         raise ValueError("block_length must be at least 2")
-    if vocab_size <= 100:
+    if vocab_size <= 101:
         raise ValueError("vocab_size must exceed 100")
 
     generator = torch.Generator(device="cpu")
     generator.manual_seed(seed)
     first = torch.randint(
         low=100,
-        high=vocab_size,
+        high=vocab_size - 1,
         size=(n_sequences, block_length),
         generator=generator,
     )
